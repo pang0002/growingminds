@@ -187,6 +187,15 @@
   </url>
 
   <url>
+    <loc>https://growingminds.com.my/workshops.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growingminds.com.my/workshops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://growingminds.com.my/zh/workshops.html"/>
+  </url>
+
+  <url>
     <loc>https://growingminds.com.my/schools.html</loc>
     <lastmod>2026-10-01</lastmod>
     <priority>0.9</priority>
@@ -274,6 +283,15 @@
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://growingminds.com.my/learning-profile.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://growingminds.com.my/zh/learning-profile.html"/>
+  </url>
+
+  <url>
+    <loc>https://growingminds.com.my/zh/workshops.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://growingminds.com.my/workshops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://growingminds.com.my/zh/workshops.html"/>
   </url>
 
   <url>

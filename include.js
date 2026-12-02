@@ -1117,14 +1117,28 @@ document.addEventListener('DOMContentLoaded', function () {
     safeInit(initFavicon, 'initFavicon');
 
     // ============================================================
-    // PHOTO LIGHTBOX
-    // Click-to-enlarge for any <a class="about-rec-photo-link"> (About page).
+    // PHOTO LIGHTBOX (with gallery)
+    // Click-to-enlarge for any <a class="about-rec-photo-link"> (About and
+    // Workshops pages). If the same <figure> also holds hidden
+    // <a class="about-rec-photo-more" href="..." data-alt="..."> links, they
+    // become extra photos: the viewer shows previous / next arrows, a
+    // "1 / 3" counter, and works with the arrow keys and swiping.
     // Does nothing on pages without those links. Without JS the link
     // simply opens the full image, so it degrades gracefully.
     // ============================================================
     function initPhotoLightbox() {
         const links = document.querySelectorAll('.about-rec-photo-link');
         if (!links.length) return;
+
+        // Gallery styles live here so no CSS file change is needed.
+        const style = document.createElement('style');
+        style.textContent =
+            '.gm-lightbox-nav{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1F3C88;font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.3);z-index:2;padding:0}' +
+            '.gm-lightbox-nav:hover{background:#fff}' +
+            '.gm-lightbox-prev{left:18px}.gm-lightbox-next{right:18px}' +
+            '.gm-lightbox-count{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font:600 14px/1 Karla,sans-serif;padding:8px 14px;border-radius:999px;z-index:2}' +
+            '@media(max-width:640px){.gm-lightbox-nav{width:44px;height:44px;font-size:26px}.gm-lightbox-prev{left:8px}.gm-lightbox-next{right:8px}}';
+        document.head.appendChild(style);
 
         const overlay = document.createElement('div');
         overlay.className = 'gm-lightbox';
@@ -1133,18 +1147,41 @@ document.addEventListener('DOMContentLoaded', function () {
         overlay.hidden = true;
         overlay.innerHTML =
             '<button type="button" class="gm-lightbox-close" aria-label="' + (GM_ZH ? '关闭' : 'Close') + '">&times;</button>' +
-            '<img alt="" />';
+            '<button type="button" class="gm-lightbox-nav gm-lightbox-prev" aria-label="' + (GM_ZH ? '上一张' : 'Previous photo') + '">&#8249;</button>' +
+            '<img alt="" />' +
+            '<button type="button" class="gm-lightbox-nav gm-lightbox-next" aria-label="' + (GM_ZH ? '下一张' : 'Next photo') + '">&#8250;</button>' +
+            '<div class="gm-lightbox-count" aria-live="polite"></div>';
         document.body.appendChild(overlay);
 
         const bigImg = overlay.querySelector('img');
-        const closeBtn = overlay.querySelector('button');
+        const closeBtn = overlay.querySelector('.gm-lightbox-close');
+        const prevBtn = overlay.querySelector('.gm-lightbox-prev');
+        const nextBtn = overlay.querySelector('.gm-lightbox-next');
+        const counter = overlay.querySelector('.gm-lightbox-count');
         let lastFocus = null;
+        let photos = [];
+        let index = 0;
+
+        function show(i) {
+            index = (i + photos.length) % photos.length;
+            bigImg.src = photos[index].src;
+            bigImg.alt = photos[index].alt;
+            counter.textContent = (index + 1) + ' / ' + photos.length;
+        }
 
         function openLightbox(link) {
             const thumb = link.querySelector('img');
+            photos = [{ src: link.getAttribute('href'), alt: thumb ? thumb.alt : '' }];
+            const figure = link.closest('figure');
+            if (figure) {
+                figure.querySelectorAll('.about-rec-photo-more').forEach(function (more) {
+                    photos.push({ src: more.getAttribute('href'), alt: more.getAttribute('data-alt') || '' });
+                });
+            }
+            const multi = photos.length > 1;
+            prevBtn.hidden = nextBtn.hidden = counter.hidden = !multi;
             lastFocus = document.activeElement;
-            bigImg.src = link.getAttribute('href');
-            bigImg.alt = thumb ? thumb.alt : '';
+            show(0);
             overlay.hidden = false;
             document.body.style.overflow = 'hidden';
             closeBtn.focus();
@@ -1164,13 +1201,30 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
 
+        prevBtn.addEventListener('click', function (e) { e.stopPropagation(); show(index - 1); });
+        nextBtn.addEventListener('click', function (e) { e.stopPropagation(); show(index + 1); });
+        closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closeLightbox(); });
+
         overlay.addEventListener('click', function (e) {
             if (e.target !== bigImg) closeLightbox();
         });
 
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && !overlay.hidden) closeLightbox();
+            if (overlay.hidden) return;
+            if (e.key === 'Escape') closeLightbox();
+            else if (e.key === 'ArrowRight' && photos.length > 1) show(index + 1);
+            else if (e.key === 'ArrowLeft' && photos.length > 1) show(index - 1);
         });
+
+        // Swipe left / right on touch screens
+        let touchX = null;
+        overlay.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+        overlay.addEventListener('touchend', function (e) {
+            if (touchX === null || photos.length < 2) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            touchX = null;
+            if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+        }, { passive: true });
     }
     safeInit(initPhotoLightbox, 'initPhotoLightbox');
 
