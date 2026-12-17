@@ -12346,3 +12346,26 @@ body { overflow-x: visible; overflow-y: visible; }
 .blog-post-figure.blog-post-figure--middle img {
     object-position: center center;
 }
+
+/* Photos side by side in one row inside an article (2 or 3 portrait photos) */
+.gm-photo-row {
+    display: grid;
+    gap: 12px;
+    margin: 32px 0;
+}
+.gm-photo-row.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gm-photo-row.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gm-photo-row figure { margin: 0; }
+.gm-photo-row img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: var(--radius-lg);
+    border: 2px solid rgba(31, 60, 136, 0.10);
+}
+@media (max-width: 600px) {
+    .gm-photo-row { gap: 8px; }
+    .gm-photo-row img { border-radius: 12px; }
+}
