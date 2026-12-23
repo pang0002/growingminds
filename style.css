@@ -12760,3 +12760,13 @@ body { overflow-x: visible; overflow-y: visible; }
 @media (max-width: 440px) {
     .eip-prog-stats, .eip-parents-grid { grid-template-columns: 1fr; }
 }
+
+/* EIP activity cards with photos */
+.eip-act { flex-direction: column; gap: 0; padding: 0; overflow: hidden; }
+.eip-act-media { aspect-ratio: 4 / 3; width: 100%; overflow: hidden; background: var(--bg); }
+.eip-act-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.eip-act-media--icon { display: flex; align-items: center; justify-content: center; }
+.eip-act-media--icon svg { width: 64px; height: 64px; }
+.eip-act > .eip-act-icon, .eip-act > div:last-child { }
+.eip-act > .eip-act-icon { margin: -26px 0 0 20px; position: relative; box-shadow: 0 4px 12px rgba(31,60,136,.12); border: 3px solid var(--color-white); width: 52px; height: 52px; }
+.eip-act > div:last-child { padding: 10px 20px 22px; }
