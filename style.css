@@ -12801,6 +12801,8 @@ header:has(#site-nav.nav-open) {
     .lang-slot {
         display: block;
         position: relative;
+        flex: 0 0 auto;
+        width: max-content;
         margin-left: auto;
         margin-right: 10px;
         z-index: 210;
@@ -12808,6 +12810,10 @@ header:has(#site-nav.nav-open) {
     .lang-slot li.lang-menu { list-style: none; margin: 0; position: relative; }
     .lang-slot .lang-btn {
         display: inline-flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        width: auto;
         align-items: center;
         gap: 5px;
         padding: 8px 10px;
