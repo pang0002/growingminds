@@ -570,6 +570,36 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+
+    // ============================================================
+    // LANGUAGE MENU ON MOBILE
+    // On phones the language button sits in the header bar, next to the
+    // logo and the menu button, so it is always one tap away. On larger
+    // screens it goes back to its place inside the nav.
+    // ============================================================
+    function initMobileLang() {
+        var li = document.querySelector('#site-nav li.lang-menu');
+        var bar = document.querySelector('.header-container');
+        var toggle = document.getElementById('nav-toggle');
+        var navList = document.querySelector('#site-nav > ul');
+        if (!li || !bar || !toggle || !navList) return;
+        var slot = document.createElement('div');
+        slot.className = 'lang-slot';
+        var mq = window.matchMedia('(max-width: 768px)');
+        function place() {
+            if (mq.matches) {
+                if (li.parentNode !== slot) slot.appendChild(li);
+                if (slot.parentNode !== bar) bar.insertBefore(slot, toggle);
+            } else {
+                if (li.parentNode !== navList) navList.appendChild(li);
+                if (slot.parentNode) slot.parentNode.removeChild(slot);
+            }
+        }
+        place();
+        if (mq.addEventListener) mq.addEventListener('change', place);
+        else if (mq.addListener) mq.addListener(place);
+    }
+
     // ============================================================
     // LOAD HEADER
     // ============================================================
@@ -583,6 +613,7 @@ document.addEventListener('DOMContentLoaded', function () {
             safeInit(initHeaderBehavior, 'initHeaderBehavior');
             safeInit(initSmoothScroll, 'initSmoothScroll');
             safeInit(initLangSwitch, 'initLangSwitch');
+            safeInit(initMobileLang, 'initMobileLang');
             // bindHomeTransition(document); // ERROR FIXED: This call is commented out because the function is conditionally defined.
 
             setTimeout(function () {
