@@ -12769,3 +12769,9 @@ body { overflow-x: visible; overflow-y: visible; }
 .eip-act-media--icon svg { width: 64px; height: 64px; }
 .eip-act > .eip-act-icon { margin: -26px 0 0 20px; position: relative; box-shadow: 0 4px 12px rgba(31,60,136,.12); border: 3px solid var(--color-white); width: 52px; height: 52px; }
 .eip-act > div:last-child { padding: 10px 20px 22px; }
+
+/* EIP programme cards: keep both cards aligned side by side */
+@media (min-width: 821px) {
+    .eip-prog-name { min-height: calc(2 * 1.3em); }
+}
+.eip-prog-for { flex: 1; align-items: flex-start; }
