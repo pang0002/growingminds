@@ -12775,3 +12775,9 @@ body { overflow-x: visible; overflow-y: visible; }
     .eip-prog-name { min-height: calc(2 * 1.3em); }
 }
 .eip-prog-for { flex: 1; align-items: flex-start; }
+
+header:has(#site-nav.nav-open) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transition: none !important;
+}
