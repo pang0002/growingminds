@@ -316,7 +316,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 nav.classList.remove('nav-open');
                 scrim.classList.remove('is-visible');
                 toggle.setAttribute('aria-expanded', 'false');
-                document.body.style.overflow = '';
+                document.documentElement.style.overflow = '';
                 nav.querySelectorAll('.nav-dropdown.dropdown-open').forEach(function (openItem) {
                     openItem.classList.remove('dropdown-open');
                 });
@@ -326,7 +326,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 nav.classList.add('nav-open');
                 scrim.classList.add('is-visible');
                 toggle.setAttribute('aria-expanded', 'true');
-                document.body.style.overflow = 'hidden';
+                document.documentElement.style.overflow = 'hidden';
             };
 
             toggle.addEventListener('click', function () {
@@ -1055,7 +1055,7 @@ document.addEventListener('DOMContentLoaded', function () {
         
         // Re-enable native scrolling on the body
         document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
     }
     safeInit(initFullScreenScroll, 'initFullScreenScroll');
 
@@ -1214,14 +1214,14 @@ document.addEventListener('DOMContentLoaded', function () {
             lastFocus = document.activeElement;
             show(0);
             overlay.hidden = false;
-            document.body.style.overflow = 'hidden';
+            document.documentElement.style.overflow = 'hidden';
             closeBtn.focus();
         }
 
         function closeLightbox() {
             overlay.hidden = true;
             bigImg.removeAttribute('src');
-            document.body.style.overflow = '';
+            document.documentElement.style.overflow = '';
             if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
 
