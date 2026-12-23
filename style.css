@@ -12776,6 +12776,14 @@ body { overflow-x: visible; overflow-y: visible; }
 }
 .eip-prog-for { flex: 1; align-items: flex-start; }
 
+@media (max-width: 768px) {
+    header,
+    header.is-scrolled {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background: rgba(247, 243, 236, 0.98);
+    }
+}
 header:has(#site-nav.nav-open) {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
