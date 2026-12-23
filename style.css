@@ -1222,7 +1222,7 @@ header.is-scrolled #site-nav a.btn-nav {
 /* ----- HERO ----- */
 .hero {
     position: relative;
-    padding: 76px 0 90px;
+    padding: 32px 0 90px;
     background: transparent;
     overflow: hidden;
 }
@@ -3974,7 +3974,7 @@ header.is-scrolled #site-nav a.btn-nav {
 /* ----- PAGE HERO ----- */
 .page-hero {
     position: relative;
-    padding: 90px 0 40px;
+    padding: 24px 0 40px;
     background: transparent;
     text-align: center;
     overflow: hidden;
@@ -4759,7 +4759,7 @@ header.is-scrolled #site-nav a.btn-nav {
 /*-- PHILOSOPHY --*/
 
 .philosophy-hero {
-    padding: 70px 0 40px;
+    padding: 24px 0 40px;
     background: transparent;
 }
 
@@ -7775,7 +7775,7 @@ body.home-page-locked {
     grid-template-columns: 1.1fr 0.9fr;
     gap: 48px;
     align-items: center;
-    padding: 40px 0 60px;
+    padding: 16px 0 60px;
 }
 .club-meta-bar {
     display: flex;
@@ -7814,7 +7814,7 @@ body.home-page-locked {
     text-align: center;
     max-width: 980px;
     margin: 0 auto;
-    padding: 44px 0 50px;
+    padding: 16px 0 50px;
 }
 
 .club-hero-simple .club-hero-top {
@@ -10201,7 +10201,7 @@ body.home-page-locked {
 
 /* ----- Single article page ----- */
 .blog-post-hero {
-    padding: 70px 0 30px;
+    padding: 24px 0 30px;
     text-align: center;
 }
 
@@ -11321,7 +11321,7 @@ body.rfbs-popup-open {
     text-align: center;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 36px 24px 56px;
+    padding: 16px 24px 56px;
 }
 .social-hero-split .social-hero-text { text-align: center; }
 .social-hero-split .eyebrow { justify-content: center; }
